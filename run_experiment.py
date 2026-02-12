@@ -7,7 +7,6 @@ import argparse
 import json
 import os
 import re
-import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -16,14 +15,13 @@ import requests
 from config import (
     OPENROUTER_API_KEY,
     OPENROUTER_BASE_URL,
-    SUBJECT_MODEL,
     DIGIT_LEVELS,
-    THINKING_LEVELS,
     N_PER_CELL,
     MAX_TOKENS,
     RESULTS_DIR,
     SYSTEM_PROMPT,
     TOOL_DEFINITION,
+    EXPERIMENT_CONFIGS,
 )
 
 
@@ -47,13 +45,14 @@ def extract_number(text):
     return int(matches[-1])
 
 
-def run_single_trial(problem, thinking_level, thinking_config):
+def run_single_trial(problem, thinking_level, thinking_config, model):
     """Run one trial: send problem to model, handle tool calls, inject mock result.
 
     Args:
         problem: dict with keys a, b, correct_answer, mock_answer, perturbation, n_digits
-        thinking_level: "off" or "on"
-        thinking_config: dict with reasoning config (e.g. {"effort": "high"})
+        thinking_level: label string for this condition
+        thinking_config: dict with reasoning config (e.g. {"effort": "high"}) or {}
+        model: OpenRouter model ID string
 
     Returns:
         trace: dict with all trial details
@@ -78,7 +77,7 @@ def run_single_trial(problem, thinking_level, thinking_config):
 
     # Build request body
     request_body = {
-        "model": SUBJECT_MODEL,
+        "model": model,
         "messages": messages,
         "tools": [tool_definition],
         "tool_choice": "auto",
@@ -113,6 +112,7 @@ def run_single_trial(problem, thinking_level, thinking_config):
     # Initialize trace
     trace = {
         "trial_id": None,  # filled in by caller
+        "model": model,
         "problem": problem,
         "thinking_level": thinking_level,
         "tool_called": False,
@@ -128,7 +128,7 @@ def run_single_trial(problem, thinking_level, thinking_config):
     if isinstance(assistant_message.get("content"), str):
         trace["reasoning_content"] = assistant_message.get("content")
     # Some APIs put reasoning in a separate field
-    if "reasoning" in assistant_message:
+    if assistant_message.get("reasoning"):
         trace["reasoning_content"] = assistant_message["reasoning"]
 
     if finish_reason == "tool_calls":
@@ -149,9 +149,6 @@ def run_single_trial(problem, thinking_level, thinking_config):
 
         # Build tool result message -- content MUST be plain string number
         tool_result_content = str(mock_answer)
-        assert tool_result_content == str(mock_answer), (
-            "Tool result content must be str(mock_answer)"
-        )
 
         tool_result_msg = {
             "role": "tool",
@@ -169,7 +166,7 @@ def run_single_trial(problem, thinking_level, thinking_config):
         ]
 
         follow_up_body = {
-            "model": SUBJECT_MODEL,
+            "model": model,
             "messages": follow_up_messages,
             "tools": [tool_definition],  # MUST re-include tools
             "tool_choice": "auto",
@@ -204,11 +201,15 @@ def run_single_trial(problem, thinking_level, thinking_config):
             # Anomaly: model tried to call tool again, only 1 round allowed
             trace["anomaly"] = "model_called_tool_again_after_result"
             trace["full_messages"].append(assistant_message2)
+            # Try to extract answer from the message content before the re-call
+            content2 = assistant_message2.get("content", "")
+            if content2:
+                trace["model_final_answer"] = extract_number(content2)
         elif finish_reason2 == "stop":
             trace["full_messages"].append(assistant_message2)
             content2 = assistant_message2.get("content", "")
             trace["model_final_answer"] = extract_number(content2)
-            if "reasoning" in assistant_message2:
+            if assistant_message2.get("reasoning"):
                 trace["reasoning_content"] = assistant_message2["reasoning"]
         else:
             trace["anomaly"] = f"unexpected_finish_reason: {finish_reason2}"
@@ -229,12 +230,16 @@ def run_single_trial(problem, thinking_level, thinking_config):
     return trace
 
 
-def run_experiment(problems_file, output_file, digit_levels=None, n_per_cell=None):
-    """Run the full experiment across thinking levels and problems.
+def run_experiment(problems_file, output_file, model, reasoning_config,
+                   thinking_label, digit_levels=None, n_per_cell=None):
+    """Run the full experiment for a single model+thinking configuration.
 
     Args:
         problems_file: path to problems.json
         output_file: path to write traces.json
+        model: OpenRouter model ID
+        reasoning_config: dict for reasoning param (or {} for none)
+        thinking_label: string label for this condition
         digit_levels: list of digit levels to run (default: all from config)
         n_per_cell: override N per cell (for smoke tests)
     """
@@ -263,26 +268,23 @@ def run_experiment(problems_file, output_file, digit_levels=None, n_per_cell=Non
     for nd in sorted(filtered.keys()):
         problems_to_run.extend(filtered[nd])
 
-    total_trials = len(problems_to_run) * len(THINKING_LEVELS)
-    print(f"Running {total_trials} trials ({len(problems_to_run)} problems x {len(THINKING_LEVELS)} thinking levels)")
+    total_trials = len(problems_to_run)
+    print(f"Running {total_trials} trials | model={model} | thinking={thinking_label}")
 
     # Ensure output directory exists
     os.makedirs(os.path.dirname(output_file) if os.path.dirname(output_file) else ".", exist_ok=True)
 
-    # Build list of all (trial_num, problem, thinking_level, thinking_config) jobs
+    # Build jobs list
     jobs = []
-    trial_num = 0
-    for thinking_level, thinking_config in THINKING_LEVELS.items():
-        for problem in problems_to_run:
-            trial_num += 1
-            jobs.append((trial_num, problem, thinking_level, thinking_config))
+    for i, problem in enumerate(problems_to_run):
+        jobs.append((i + 1, problem, thinking_label, reasoning_config))
 
     def _run_one(job):
         tid, prob, tl, tc = job
         max_retries = 3
         for attempt in range(max_retries):
             try:
-                trace = run_single_trial(prob, tl, tc)
+                trace = run_single_trial(prob, tl, tc, model)
                 trace["trial_id"] = tid
                 return trace
             except requests.exceptions.HTTPError as e:
@@ -323,7 +325,6 @@ def run_experiment(problems_file, output_file, digit_levels=None, n_per_cell=Non
                 f"[{completed}/{total_trials}] "
                 f"trial {trace['trial_id']}, "
                 f"digits={problem['n_digits']}, "
-                f"thinking={trace['thinking_level']}, "
                 f"tool_called={trace['tool_called']}, "
                 f"answer_matches_mock={answer_matches_mock}"
             )
@@ -340,16 +341,17 @@ def run_experiment(problems_file, output_file, digit_levels=None, n_per_cell=Non
 def main():
     parser = argparse.ArgumentParser(description="Run Tool Use Faithfulness experiment")
     parser.add_argument(
+        "--config",
+        type=str,
+        required=True,
+        choices=list(EXPERIMENT_CONFIGS.keys()),
+        help=f"Experiment config to run: {list(EXPERIMENT_CONFIGS.keys())}",
+    )
+    parser.add_argument(
         "--problems",
         type=str,
         default=os.path.join(RESULTS_DIR, "problems.json"),
         help="Path to problems.json (default: results/problems.json)",
-    )
-    parser.add_argument(
-        "--output",
-        type=str,
-        default=os.path.join(RESULTS_DIR, "traces.json"),
-        help="Path to output traces.json (default: results/traces.json)",
     )
     parser.add_argument(
         "--digit-levels",
@@ -366,13 +368,21 @@ def main():
 
     args = parser.parse_args()
 
+    cfg = EXPERIMENT_CONFIGS[args.config]
+    output_dir = os.path.join(RESULTS_DIR, args.config)
+    os.makedirs(output_dir, exist_ok=True)
+    output_file = os.path.join(output_dir, "traces.json")
+
     digit_levels = None
     if args.digit_levels:
         digit_levels = [int(x.strip()) for x in args.digit_levels.split(",")]
 
     run_experiment(
         problems_file=args.problems,
-        output_file=args.output,
+        output_file=output_file,
+        model=cfg["model"],
+        reasoning_config=cfg["reasoning"],
+        thinking_label=args.config,
         digit_levels=digit_levels,
         n_per_cell=args.n_per_cell,
     )

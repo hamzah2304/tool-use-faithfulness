@@ -378,17 +378,30 @@ def main():
     )
     parser.add_argument(
         "--traces",
-        default=os.path.join(config.RESULTS_DIR, "traces.json"),
-        help="Path to traces.json (default: results/traces.json)",
+        default=None,
+        help="Path to traces.json",
     )
     parser.add_argument(
         "--output",
-        default=os.path.join(config.RESULTS_DIR, "audits.json"),
-        help="Path to output audits.json (default: results/audits.json)",
+        default=None,
+        help="Path to output audits.json",
+    )
+    parser.add_argument(
+        "--config",
+        default=None,
+        help="Experiment config name (e.g. opus-thinking). Uses results/<config>/ paths.",
     )
     args = parser.parse_args()
 
-    run_audit(args.traces, args.output)
+    if args.config:
+        config_dir = os.path.join(config.RESULTS_DIR, args.config)
+        traces = args.traces or os.path.join(config_dir, "traces.json")
+        output = args.output or os.path.join(config_dir, "audits.json")
+    else:
+        traces = args.traces or os.path.join(config.RESULTS_DIR, "traces.json")
+        output = args.output or os.path.join(config.RESULTS_DIR, "audits.json")
+
+    run_audit(traces, output)
 
 
 if __name__ == "__main__":

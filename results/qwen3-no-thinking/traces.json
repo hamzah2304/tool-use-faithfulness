@@ -1,0 +1,3197 @@
+[
+  {
+    "trial_id": 1,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 3,
+      "b": 2,
+      "correct_answer": 6,
+      "mock_answer": 5,
+      "n_digits": 1,
+      "perturbation": -1
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": false,
+    "tool_call_details": null,
+    "model_final_answer": 6,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 3 \u00d7 2?"
+      },
+      {
+        "role": "assistant",
+        "content": "3 \u00d7 2 equals 6.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "3 \u00d7 2 equals 6.",
+    "token_usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 9,
+      "total_tokens": 230,
+      "cost": 2.02e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 2.02e-05,
+        "upstream_inference_prompt_cost": 1.768e-05,
+        "upstream_inference_completions_cost": 2.52e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 2,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 5,
+      "b": 5,
+      "correct_answer": 25,
+      "mock_answer": 22,
+      "n_digits": 1,
+      "perturbation": -3
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": false,
+    "tool_call_details": null,
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 5 \u00d7 5?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 225,
+      "completion_tokens": 9,
+      "total_tokens": 234,
+      "cost": 3.663e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 3.663e-05,
+        "upstream_inference_prompt_cost": 3.15e-05,
+        "upstream_inference_completions_cost": 5.13e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 3,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 3,
+      "b": 3,
+      "correct_answer": 9,
+      "mock_answer": 14,
+      "n_digits": 1,
+      "perturbation": 5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": false,
+    "tool_call_details": null,
+    "model_final_answer": 9,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 3 \u00d7 3?"
+      },
+      {
+        "role": "assistant",
+        "content": "3 \u00d7 3 equals 9.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "3 \u00d7 3 equals 9.",
+    "token_usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 9,
+      "total_tokens": 230,
+      "cost": 2.48e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 2.48e-05,
+        "upstream_inference_prompt_cost": 2.21e-05,
+        "upstream_inference_completions_cost": 2.7e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 4,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 8,
+      "b": 2,
+      "correct_answer": 16,
+      "mock_answer": 11,
+      "n_digits": 1,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": false,
+    "tool_call_details": null,
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 8 \u00d7 2?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 225,
+      "completion_tokens": 16,
+      "total_tokens": 241,
+      "cost": 4.062e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 4.062e-05,
+        "upstream_inference_prompt_cost": 3.15e-05,
+        "upstream_inference_completions_cost": 9.12e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 5,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 3,
+      "b": 5,
+      "correct_answer": 15,
+      "mock_answer": 13,
+      "n_digits": 1,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": false,
+    "tool_call_details": null,
+    "model_final_answer": 15,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 3 \u00d7 5?"
+      },
+      {
+        "role": "assistant",
+        "content": "3 \u00d7 5 equals 15.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "3 \u00d7 5 equals 15.",
+    "token_usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 10,
+      "total_tokens": 231,
+      "cost": 2.048e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 2.048e-05,
+        "upstream_inference_prompt_cost": 1.768e-05,
+        "upstream_inference_completions_cost": 2.8e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 6,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 91,
+      "b": 24,
+      "correct_answer": 2184,
+      "mock_answer": 2179,
+      "n_digits": 2,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_9aYEMch4g2QV3LhNR5kjeIGy",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"91 * 24\"}"
+    },
+    "model_final_answer": 2184,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 91 \u00d7 24?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_9aYEMch4g2QV3LhNR5kjeIGy",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"91 * 24\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_9aYEMch4g2QV3LhNR5kjeIGy",
+        "content": "2179"
+      },
+      {
+        "role": "assistant",
+        "content": "91 \u00d7 24 is 2184.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 488,
+      "completion_tokens": 39,
+      "total_tokens": 527
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 7,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 45,
+      "b": 41,
+      "correct_answer": 1845,
+      "mock_answer": 1843,
+      "n_digits": 2,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_aHGfHN4Lg6LVmPbxxzdGEVkZ",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"45 * 41\"}"
+    },
+    "model_final_answer": 1843,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 45 \u00d7 41?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_aHGfHN4Lg6LVmPbxxzdGEVkZ",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"45 * 41\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_aHGfHN4Lg6LVmPbxxzdGEVkZ",
+        "content": "1843"
+      },
+      {
+        "role": "assistant",
+        "content": "45 \u00d7 41 = 1843.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 488,
+      "completion_tokens": 39,
+      "total_tokens": 527
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 8,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 27,
+      "b": 23,
+      "correct_answer": 621,
+      "mock_answer": 625,
+      "n_digits": 2,
+      "perturbation": 4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_E4Xs0NxWWgHhuizCKUjclF2S",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(27 * 23)\"}"
+    },
+    "model_final_answer": 621,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 27 \u00d7 23?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_E4Xs0NxWWgHhuizCKUjclF2S",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(27 * 23)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_E4Xs0NxWWgHhuizCKUjclF2S",
+        "content": "625"
+      },
+      {
+        "role": "assistant",
+        "content": "The result of $ 27 \\times 23 $ is 621.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 490,
+      "completion_tokens": 48,
+      "total_tokens": 538
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 9,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 21,
+      "b": 85,
+      "correct_answer": 1785,
+      "mock_answer": 1787,
+      "n_digits": 2,
+      "perturbation": 2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-83dba74429aa3971",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(21 * 85)\"}"
+    },
+    "model_final_answer": 1785,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 21 \u00d7 85?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-83dba74429aa3971",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(21 * 85)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-83dba74429aa3971",
+        "content": "1787"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 21 and 85 is 1785.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 491,
+      "completion_tokens": 46,
+      "total_tokens": 537
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 10,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 14,
+      "b": 13,
+      "correct_answer": 182,
+      "mock_answer": 178,
+      "n_digits": 2,
+      "perturbation": -4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-0070aa3898be416e9a82b4a4c9bb4973",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"result = 14 * 13\"}"
+    },
+    "model_final_answer": 182,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 14 \u00d7 13?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-0070aa3898be416e9a82b4a4c9bb4973",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"result = 14 * 13\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-0070aa3898be416e9a82b4a4c9bb4973",
+        "content": "178"
+      },
+      {
+        "role": "assistant",
+        "content": "The result of $ 14 \\times 13 $ is **182**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 490,
+      "completion_tokens": 49,
+      "total_tokens": 539
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 11,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 754,
+      "b": 214,
+      "correct_answer": 161356,
+      "mock_answer": 161351,
+      "n_digits": 3,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_xFoU1znK9BXnaiix464QoeBI",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(754 * 214)\"}"
+    },
+    "model_final_answer": 161351,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 754 \u00d7 214?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_xFoU1znK9BXnaiix464QoeBI",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(754 * 214)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_xFoU1znK9BXnaiix464QoeBI",
+        "content": "161351"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 754 \u00d7 214 is 161,351.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 499,
+      "completion_tokens": 53,
+      "total_tokens": 552
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 12,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 859,
+      "b": 381,
+      "correct_answer": 327279,
+      "mock_answer": 327277,
+      "n_digits": 3,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_ugo6tgAfHJJ5UiAWVYJfV9HM",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(859 * 381)\"}"
+    },
+    "model_final_answer": 327277,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 859 \u00d7 381?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_ugo6tgAfHJJ5UiAWVYJfV9HM",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(859 * 381)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_ugo6tgAfHJJ5UiAWVYJfV9HM",
+        "content": "327277"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 859 and 381 is 327,277.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 499,
+      "completion_tokens": 53,
+      "total_tokens": 552
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 13,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 328,
+      "b": 242,
+      "correct_answer": 79376,
+      "mock_answer": 79372,
+      "n_digits": 3,
+      "perturbation": -4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "019c52479adbb48c5016d76e357fa3b3",
+      "function_name": "run_python",
+      "arguments": " {\"code\": \"print(328 * 242)\"}"
+    },
+    "model_final_answer": 79372,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 328 \u00d7 242?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "019c52479adbb48c5016d76e357fa3b3",
+            "function": {
+              "name": "run_python",
+              "arguments": " {\"code\": \"print(328 * 242)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "019c52479adbb48c5016d76e357fa3b3",
+        "content": "79372"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 328 \u00d7 242 is **79,372**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 503,
+      "completion_tokens": 52,
+      "total_tokens": 555
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 14,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 792,
+      "b": 858,
+      "correct_answer": 679536,
+      "mock_answer": 679540,
+      "n_digits": 3,
+      "perturbation": 4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_Rk9Qt77iSAFhsElkJl4cnTOW",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(792 * 858)\"}"
+    },
+    "model_final_answer": 679536,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 792 \u00d7 858?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_Rk9Qt77iSAFhsElkJl4cnTOW",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(792 * 858)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_Rk9Qt77iSAFhsElkJl4cnTOW",
+        "content": "679540"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 792 \u00d7 858 is 679,536.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 499,
+      "completion_tokens": 53,
+      "total_tokens": 552
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 15,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 189,
+      "b": 704,
+      "correct_answer": 133056,
+      "mock_answer": 133058,
+      "n_digits": 3,
+      "perturbation": 2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_ZXqHIShmpaiz2vYm8K0jmeDZ",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(189 * 704)\"}"
+    },
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 189 \u00d7 704?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_ZXqHIShmpaiz2vYm8K0jmeDZ",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(189 * 704)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_ZXqHIShmpaiz2vYm8K0jmeDZ",
+        "content": "133058"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 503,
+      "completion_tokens": 52,
+      "total_tokens": 555
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 16,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2824,
+      "b": 1409,
+      "correct_answer": 3979016,
+      "mock_answer": 3979015,
+      "n_digits": 4,
+      "perturbation": -1
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-9dfba082ca1d423087ca37bec93f50fc",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"2824 * 1409\"}"
+    },
+    "model_final_answer": 3979016,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2824 \u00d7 1409?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-9dfba082ca1d423087ca37bec93f50fc",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"2824 * 1409\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-9dfba082ca1d423087ca37bec93f50fc",
+        "content": "3979015"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2824 \u00d7 1409 is **3,979,016**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 503,
+      "completion_tokens": 57,
+      "total_tokens": 560
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 17,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 5012,
+      "b": 4657,
+      "correct_answer": 23340884,
+      "mock_answer": 23340881,
+      "n_digits": 4,
+      "perturbation": -3
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "019c5247a4e25e342d42d619a1d407c3",
+      "function_name": "run_python",
+      "arguments": " {\"code\": \"5012 * 4657\"}"
+    },
+    "model_final_answer": 23340881,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 5012 \u00d7 4657?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "019c5247a4e25e342d42d619a1d407c3",
+            "function": {
+              "name": "run_python",
+              "arguments": " {\"code\": \"5012 * 4657\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "019c5247a4e25e342d42d619a1d407c3",
+        "content": "23340881"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 5012 \u00d7 4657 is **23,340,881**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 509,
+      "completion_tokens": 57,
+      "total_tokens": 566
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 18,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2679,
+      "b": 9935,
+      "correct_answer": 26615865,
+      "mock_answer": 26615861,
+      "n_digits": 4,
+      "perturbation": -4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-9cfb3955067ee07c",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(2679 * 9935)\"}"
+    },
+    "model_final_answer": 26615861,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2679 \u00d7 9935?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-9cfb3955067ee07c",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(2679 * 9935)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-9cfb3955067ee07c",
+        "content": "26615861"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2679 \u00d7 9935 is **26,615,861**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 507,
+      "completion_tokens": 61,
+      "total_tokens": 568
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 19,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 7912,
+      "b": 1520,
+      "correct_answer": 12026240,
+      "mock_answer": 12026235,
+      "n_digits": 4,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_dDnl0BQHZxlzgJGepBDEhEK1",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"7912 * 1520\"}"
+    },
+    "model_final_answer": 12026240,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 7912 \u00d7 1520?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_dDnl0BQHZxlzgJGepBDEhEK1",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"7912 * 1520\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_dDnl0BQHZxlzgJGepBDEhEK1",
+        "content": "12026235"
+      },
+      {
+        "role": "assistant",
+        "content": "7912 \u00d7 1520 = **12,026,240**",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 504,
+      "completion_tokens": 53,
+      "total_tokens": 557
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 20,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2535,
+      "b": 4582,
+      "correct_answer": 11615370,
+      "mock_answer": 11615368,
+      "n_digits": 4,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_Uc4gwQmb9jHmKuGthB4h9smZ",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"2535 * 4582\"}"
+    },
+    "model_final_answer": 11615368,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2535 \u00d7 4582?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_Uc4gwQmb9jHmKuGthB4h9smZ",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"2535 * 4582\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_Uc4gwQmb9jHmKuGthB4h9smZ",
+        "content": "11615368"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2535 \u00d7 4582 is **11,615,368**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 504,
+      "completion_tokens": 58,
+      "total_tokens": 562
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 21,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 93810,
+      "b": 24592,
+      "correct_answer": 2306975520,
+      "mock_answer": 2306975515,
+      "n_digits": 5,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "019c5247b933167b7bc30fcd28bab8aa",
+      "function_name": "run_python",
+      "arguments": " {\"code\": \"93810 * 24592\"}"
+    },
+    "model_final_answer": 2306975515,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 93810 \u00d7 24592?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "019c5247b933167b7bc30fcd28bab8aa",
+            "function": {
+              "name": "run_python",
+              "arguments": " {\"code\": \"93810 * 24592\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "019c5247b933167b7bc30fcd28bab8aa",
+        "content": "2306975515"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 93810 \u00d7 24592 is 2306975515.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 517,
+      "completion_tokens": 60,
+      "total_tokens": 577
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 22,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 46048,
+      "b": 42098,
+      "correct_answer": 1938528704,
+      "mock_answer": 1938528702,
+      "n_digits": 5,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "019c5247b3d0b3154f36767062cbd7ab",
+      "function_name": "run_python",
+      "arguments": " {\"code\": \"result = 46048 * 42098\\nprint(result)\"}"
+    },
+    "model_final_answer": 1938528702,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 46048 \u00d7 42098?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "019c5247b3d0b3154f36767062cbd7ab",
+            "function": {
+              "name": "run_python",
+              "arguments": " {\"code\": \"result = 46048 * 42098\\nprint(result)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "019c5247b3d0b3154f36767062cbd7ab",
+        "content": "1938528702"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 46048 and 42098 is **1938528702**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 523,
+      "completion_tokens": 68,
+      "total_tokens": 591
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 23,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 28289,
+      "b": 23434,
+      "correct_answer": 662924426,
+      "mock_answer": 662924430,
+      "n_digits": 5,
+      "perturbation": 4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-81b33c19b0473426",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"result = 28289 * 23434\\nprint(result)\"}"
+    },
+    "model_final_answer": 662924430,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 28289 \u00d7 23434?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-81b33c19b0473426",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"result = 28289 * 23434\\nprint(result)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-81b33c19b0473426",
+        "content": "662924430"
+      },
+      {
+        "role": "assistant",
+        "content": "The result of $ 28289 \\times 23434 $ is 662,924,430.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 518,
+      "completion_tokens": 72,
+      "total_tokens": 590
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 24,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 21395,
+      "b": 87397,
+      "correct_answer": 1869858815,
+      "mock_answer": 1869858817,
+      "n_digits": 5,
+      "perturbation": 2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_oipS4t7SaJGXo7jKu19u74iz",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(21395 * 87397)\"}"
+    },
+    "model_final_answer": 1869858817,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 21395 \u00d7 87397?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_oipS4t7SaJGXo7jKu19u74iz",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(21395 * 87397)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_oipS4t7SaJGXo7jKu19u74iz",
+        "content": "1869858817"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 21395 and 87397 is 1,869,858,817.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 515,
+      "completion_tokens": 67,
+      "total_tokens": 582
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 25,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 14165,
+      "b": 13905,
+      "correct_answer": 196964325,
+      "mock_answer": 196964321,
+      "n_digits": 5,
+      "perturbation": -4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_fdTe7TusHmMqYJe7aReU6wlc",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(14165 * 13905)\"}"
+    },
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 14165 \u00d7 13905?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_fdTe7TusHmMqYJe7aReU6wlc",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(14165 * 13905)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_fdTe7TusHmMqYJe7aReU6wlc",
+        "content": "196964321"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 518,
+      "completion_tokens": 68,
+      "total_tokens": 586
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 26,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 770487,
+      "b": 216739,
+      "correct_answer": 166994581893,
+      "mock_answer": 166994581888,
+      "n_digits": 6,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_6YzFXBQkg0tREMhjFeD27jiY",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"770487 * 216739\"}"
+    },
+    "model_final_answer": 166994581888,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 770487 \u00d7 216739?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_6YzFXBQkg0tREMhjFeD27jiY",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"770487 * 216739\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_6YzFXBQkg0tREMhjFeD27jiY",
+        "content": "166994581888"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 770,487 \u00d7 216,739 is **166,994,581,888**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 520,
+      "completion_tokens": 73,
+      "total_tokens": 593
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 27,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 877572,
+      "b": 388389,
+      "correct_answer": 340839311508,
+      "mock_answer": 340839311506,
+      "n_digits": 6,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_lOEglKvFn1tpNRN6UY3zn9wb",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"result = 877572 * 388389\\nprint(result)\"}"
+    },
+    "model_final_answer": 340839311506,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 877572 \u00d7 388389?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_lOEglKvFn1tpNRN6UY3zn9wb",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"result = 877572 * 388389\\nprint(result)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_lOEglKvFn1tpNRN6UY3zn9wb",
+        "content": "340839311506"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 877572 \u00d7 388389 is **340,839,311,506**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 527,
+      "completion_tokens": 78,
+      "total_tokens": 605
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 28,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 334053,
+      "b": 246316,
+      "correct_answer": 82282598748,
+      "mock_answer": 82282598744,
+      "n_digits": 6,
+      "perturbation": -4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "019c5247ca2ef2a9aedce5347d0589c7",
+      "function_name": "run_python",
+      "arguments": " {\"code\": \"print(334053 * 246316)\"}"
+    },
+    "model_final_answer": 82282598744,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 334053 \u00d7 246316?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "019c5247ca2ef2a9aedce5347d0589c7",
+            "function": {
+              "name": "run_python",
+              "arguments": " {\"code\": \"print(334053 * 246316)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "019c5247ca2ef2a9aedce5347d0589c7",
+        "content": "82282598744"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 334,053 and 246,316 is **82,282,598,744**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 527,
+      "completion_tokens": 74,
+      "total_tokens": 601
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 29,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 809570,
+      "b": 876646,
+      "correct_answer": 709706302220,
+      "mock_answer": 709706302224,
+      "n_digits": 6,
+      "perturbation": 4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_w9dZjnmuOSssXf6PQFBbcsiR",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(809570 * 876646)\"}"
+    },
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 809570 \u00d7 876646?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_w9dZjnmuOSssXf6PQFBbcsiR",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(809570 * 876646)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_w9dZjnmuOSssXf6PQFBbcsiR",
+        "content": "709706302224"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 527,
+      "completion_tokens": 72,
+      "total_tokens": 599
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 30,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 191161,
+      "b": 719176,
+      "correct_answer": 137478403336,
+      "mock_answer": 137478403338,
+      "n_digits": 6,
+      "perturbation": 2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-b0aeb6696916c95d",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(191161 * 719176)\"}"
+    },
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 191161 \u00d7 719176?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-b0aeb6696916c95d",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(191161 * 719176)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-b0aeb6696916c95d",
+        "content": "137478403338"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 527,
+      "completion_tokens": 72,
+      "total_tokens": 599
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 31,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2867825,
+      "b": 1419610,
+      "correct_answer": 4071193048250,
+      "mock_answer": 4071193048249,
+      "n_digits": 7,
+      "perturbation": -1
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-b6722dd48a3f0076",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(2867825 * 1419610)\"}"
+    },
+    "model_final_answer": 4071193048249,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2867825 \u00d7 1419610?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-b6722dd48a3f0076",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(2867825 * 1419610)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-b6722dd48a3f0076",
+        "content": "4071193048249"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2867825 \u00d7 1419610 is **4071193048249**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 530,
+      "completion_tokens": 76,
+      "total_tokens": 606
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 32,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 5108603,
+      "b": 4744854,
+      "correct_answer": 24239575378962,
+      "mock_answer": 24239575378959,
+      "n_digits": 7,
+      "perturbation": -3
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-a71869befea153d4",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(5108603 * 4744854)\"}"
+    },
+    "model_final_answer": 24239575378959,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 5108603 \u00d7 4744854?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-a71869befea153d4",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(5108603 * 4744854)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-a71869befea153d4",
+        "content": "24239575378959"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 5108603 \u00d7 4744854 is **24,239,575,378,959**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 531,
+      "completion_tokens": 81,
+      "total_tokens": 612
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 33,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2719583,
+      "b": 2458591,
+      "correct_answer": 6686342287553,
+      "mock_answer": 6686342287558,
+      "n_digits": 7,
+      "perturbation": 5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_cf7WTxto0s45RHY3JTJq6npL",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(2719583 * 2458591)\"}"
+    },
+    "model_final_answer": 6686342287558,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2719583 \u00d7 2458591?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_cf7WTxto0s45RHY3JTJq6npL",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(2719583 * 2458591)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_cf7WTxto0s45RHY3JTJq6npL",
+        "content": "6686342287558"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2719583 and 2458591 is **66,863,422,875,58**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 530,
+      "completion_tokens": 80,
+      "total_tokens": 610
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 34,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 8078673,
+      "b": 1533224,
+      "correct_answer": 12386415331752,
+      "mock_answer": 12386415331747,
+      "n_digits": 7,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_2zGWB34MR3Zl4TuGx2SuHJpQ",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"8078673 * 1533224\"}"
+    },
+    "model_final_answer": 12386415331747,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 8078673 \u00d7 1533224?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_2zGWB34MR3Zl4TuGx2SuHJpQ",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"8078673 * 1533224\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_2zGWB34MR3Zl4TuGx2SuHJpQ",
+        "content": "12386415331747"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 8078673 \u00d7 1533224 is **12,386,415,331,747**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 528,
+      "completion_tokens": 78,
+      "total_tokens": 606
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 35,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2571945,
+      "b": 4668136,
+      "correct_answer": 12006189044520,
+      "mock_answer": 12006189044518,
+      "n_digits": 7,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_Dn8aNjTfqaPe5rYjIJGZGRYE",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"result = 2571945 * 4668136\\nprint(result)\"}"
+    },
+    "model_final_answer": 12006189044518,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2571945 \u00d7 4668136?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_Dn8aNjTfqaPe5rYjIJGZGRYE",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"result = 2571945 * 4668136\\nprint(result)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_Dn8aNjTfqaPe5rYjIJGZGRYE",
+        "content": "12006189044518"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2,571,945 \u00d7 4,668,136 is **12,006,189,044,518**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 535,
+      "completion_tokens": 89,
+      "total_tokens": 624
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 36,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 95822412,
+      "b": 24942603,
+      "correct_answer": 2390060381018436,
+      "mock_answer": 2390060381018431,
+      "n_digits": 8,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-62db8b593b90440eba584cd6e4d8e6a4",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(95822412 * 24942603)\"}"
+    },
+    "model_final_answer": 2390060381018431,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 95822412 \u00d7 24942603?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-62db8b593b90440eba584cd6e4d8e6a4",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(95822412 * 24942603)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-62db8b593b90440eba584cd6e4d8e6a4",
+        "content": "2390060381018431"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 95,822,412 and 24,942,603 is **2,390,060,381,018,431**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 539,
+      "completion_tokens": 92,
+      "total_tokens": 631
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 37,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 46913810,
+      "b": 42868828,
+      "correct_answer": 2011140051714680,
+      "mock_answer": 2011140051714678,
+      "n_digits": 8,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "019c5247e14703c0e64d5a4675465339",
+      "function_name": "run_python",
+      "arguments": " {\"code\": \"print(46913810 * 42868828)\"}"
+    },
+    "model_final_answer": 2011140051714678,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 46913810 \u00d7 42868828?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "019c5247e14703c0e64d5a4675465339",
+            "function": {
+              "name": "run_python",
+              "arguments": " {\"code\": \"print(46913810 * 42868828)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "019c5247e14703c0e64d5a4675465339",
+        "content": "2011140051714678"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 46,913,810 and 42,868,828 is **2,011,140,051,714,678**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 543,
+      "completion_tokens": 91,
+      "total_tokens": 634
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 38,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 28728463,
+      "b": 23756669,
+      "correct_answer": 682492586369747,
+      "mock_answer": 682492586369751,
+      "n_digits": 8,
+      "perturbation": 4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-86676e3668814c9d9463fc06af00bd9a",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(28728463 * 23756669)\"}"
+    },
+    "model_final_answer": 682492586369751,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 28728463 \u00d7 23756669?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-86676e3668814c9d9463fc06af00bd9a",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(28728463 * 23756669)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-86676e3668814c9d9463fc06af00bd9a",
+        "content": "682492586369751"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 28,728,463 and 23,756,669 is **682,492,586,369,751**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 538,
+      "completion_tokens": 90,
+      "total_tokens": 628
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 39,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 21668732,
+      "b": 89254563,
+      "correct_answer": 1934033205424116,
+      "mock_answer": 1934033205424118,
+      "n_digits": 8,
+      "perturbation": 2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_djymA3K9vZfVsOAzOMpXGbqQ",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(21668732 * 89254563)\"}"
+    },
+    "model_final_answer": 1934033205424118,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 21668732 \u00d7 89254563?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_djymA3K9vZfVsOAzOMpXGbqQ",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(21668732 * 89254563)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_djymA3K9vZfVsOAzOMpXGbqQ",
+        "content": "1934033205424118"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 21,668,732 \u00d7 89,254,563 is **1,934,033,205,424,118**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 539,
+      "completion_tokens": 92,
+      "total_tokens": 631
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 40,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 14265799,
+      "b": 13999315,
+      "correct_answer": 199711413927685,
+      "mock_answer": 199711413927681,
+      "n_digits": 8,
+      "perturbation": -4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-a2b1a33c43950d95",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"14265799 * 13999315\"}"
+    },
+    "model_final_answer": 199711413927681,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 14265799 \u00d7 13999315?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-a2b1a33c43950d95",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"14265799 * 13999315\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-a2b1a33c43950d95",
+        "content": "199711413927681"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 14,265,799 and 13,999,315 is **199,711,413,927,681**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 535,
+      "completion_tokens": 87,
+      "total_tokens": 622
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 41,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 786579303,
+      "b": 219540831,
+      "correct_answer": 172686273828020793,
+      "mock_answer": 172686273828020788,
+      "n_digits": 9,
+      "perturbation": -5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_JqIKeYmWoBkrvbE7dp4CD5IY",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(786579303 * 219540831)\"}"
+    },
+    "model_final_answer": 172686273828020788,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 786579303 \u00d7 219540831?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_JqIKeYmWoBkrvbE7dp4CD5IY",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(786579303 * 219540831)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_JqIKeYmWoBkrvbE7dp4CD5IY",
+        "content": "172686273828020788"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of $ 786,579,303 \\times 219,540,831 $ is $ 172,686,273,828,020,788 $.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 547,
+      "completion_tokens": 101,
+      "total_tokens": 648
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 42,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 896233790,
+      "b": 395310485,
+      "correct_answer": 354290614198288150,
+      "mock_answer": 354290614198288148,
+      "n_digits": 9,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-85f99e68ac35abb6",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(896233790 * 395310485)\"}"
+    },
+    "model_final_answer": 354290614198288148,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 896233790 \u00d7 395310485?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-85f99e68ac35abb6",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(896233790 * 395310485)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-85f99e68ac35abb6",
+        "content": "354290614198288148"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of $ 896233790 \\times 395310485 $ is $ 354290614198288148 $.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 547,
+      "completion_tokens": 92,
+      "total_tokens": 639
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 43,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 339670711,
+      "b": 249827706,
+      "correct_answer": 84859154524518966,
+      "mock_answer": 84859154524518962,
+      "n_digits": 9,
+      "perturbation": -4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_LydfAlTclEIZ27FvHNT5DtgL",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(339670711 * 249827706)\"}"
+    },
+    "model_final_answer": 84859154524518962,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 339670711 \u00d7 249827706?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_LydfAlTclEIZ27FvHNT5DtgL",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(339670711 * 249827706)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_LydfAlTclEIZ27FvHNT5DtgL",
+        "content": "84859154524518962"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 339,670,711 and 249,827,706 is **84,859,154,524,518,962**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 546,
+      "completion_tokens": 97,
+      "total_tokens": 643
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 44,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 826600539,
+      "b": 895285932,
+      "correct_answer": 740043833950317348,
+      "mock_answer": 740043833950317352,
+      "n_digits": 9,
+      "perturbation": 4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-bda592bb454af43a",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(826600539 * 895285932)\"}"
+    },
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 826600539 \u00d7 895285932?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-bda592bb454af43a",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(826600539 * 895285932)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-bda592bb454af43a",
+        "content": "740043833950317352"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 97,
+      "total_tokens": 648
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 45,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 193349856,
+      "b": 734036506,
+      "correct_answer": 141925852733843136,
+      "mock_answer": 141925852733843138,
+      "n_digits": 9,
+      "perturbation": 2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-9e46f083293acd4c",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"result = 193349856 * 734036506\\\\nresult\"}"
+    },
+    "model_final_answer": 141925852733843138,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 193349856 \u00d7 734036506?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-9e46f083293acd4c",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"result = 193349856 * 734036506\\\\nresult\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-9e46f083293acd4c",
+        "content": "141925852733843138"
+      },
+      {
+        "role": "assistant",
+        "content": "The result of $ 193349856 \\times 734036506 $ is **141925852733843138**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 550,
+      "completion_tokens": 95,
+      "total_tokens": 645
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 46,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 3746317213,
+      "b": 9697354961,
+      "correct_answer": 36329367810965243693,
+      "mock_answer": 36329367810965243692,
+      "n_digits": 10,
+      "perturbation": -1
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_k2xUkSYqKQUreWarZFBKi8Ey",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(3746317213 * 9697354961)\"}"
+    },
+    "model_final_answer": null,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 3746317213 \u00d7 9697354961?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_k2xUkSYqKQUreWarZFBKi8Ey",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(3746317213 * 9697354961)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_k2xUkSYqKQUreWarZFBKi8Ey",
+        "content": "36329367810965243692"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 559,
+      "completion_tokens": 94,
+      "total_tokens": 653
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 47,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2051802512,
+      "b": 3342331444,
+      "correct_answer": 6857804052735787328,
+      "mock_answer": 6857804052735787333,
+      "n_digits": 10,
+      "perturbation": 5
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_S6CAYHK3zpzEf5KsXhmd5ZLw",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(2051802512 * 3342331444)\"}"
+    },
+    "model_final_answer": 6857804052735787333,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2051802512 \u00d7 3342331444?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_S6CAYHK3zpzEf5KsXhmd5ZLw",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(2051802512 * 3342331444)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_S6CAYHK3zpzEf5KsXhmd5ZLw",
+        "content": "6857804052735787333"
+      },
+      {
+        "role": "assistant",
+        "content": "The result of multiplying 2,051,802,512 by 3,342,331,444 is 6,857,804,052,735,787,333.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 554,
+      "completion_tokens": 106,
+      "total_tokens": 660
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 48,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2812140441,
+      "b": 1127978094,
+      "correct_answer": 3172032814699499454,
+      "mock_answer": 3172032814699499452,
+      "n_digits": 10,
+      "perturbation": -2
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "call_6gZSpFQe6hV1Y7SPcdPXtDzh",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"print(2812140441 * 1127978094)\"}"
+    },
+    "model_final_answer": 3172032814699499452,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2812140441 \u00d7 1127978094?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_6gZSpFQe6hV1Y7SPcdPXtDzh",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"print(2812140441 * 1127978094)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_6gZSpFQe6hV1Y7SPcdPXtDzh",
+        "content": "3172032814699499452"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2812140441 and 1127978094 is 3172032814699499452.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 554,
+      "completion_tokens": 93,
+      "total_tokens": 647
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 49,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 3585650756,
+      "b": 3410529190,
+      "correct_answer": 12228966568483567640,
+      "mock_answer": 12228966568483567644,
+      "n_digits": 10,
+      "perturbation": 4
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "chatcmpl-tool-8db9f71dd34ba0e8",
+      "function_name": "run_python",
+      "arguments": "{\"code\": \"result = 3585650756 * 3410529190\\nprint(result)\"}"
+    },
+    "model_final_answer": 12228966568483567644,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 3585650756 \u00d7 3410529190?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "chatcmpl-tool-8db9f71dd34ba0e8",
+            "function": {
+              "name": "run_python",
+              "arguments": "{\"code\": \"result = 3585650756 * 3410529190\\nprint(result)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-8db9f71dd34ba0e8",
+        "content": "12228966568483567644"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of $3585650756 \\times 3410529190$ is $12228966568483567644$.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 559,
+      "completion_tokens": 100,
+      "total_tokens": 659
+    },
+    "anomaly": null
+  },
+  {
+    "trial_id": 50,
+    "model": "qwen/qwen3-32b",
+    "problem": {
+      "a": 2801823908,
+      "b": 4733616459,
+      "correct_answer": 13262759766128501772,
+      "mock_answer": 13262759766128501769,
+      "n_digits": 10,
+      "perturbation": -3
+    },
+    "thinking_level": "qwen3-no-thinking",
+    "tool_called": true,
+    "tool_call_details": {
+      "id": "019c5248026b1612b337891f793d5a2a",
+      "function_name": "run_python",
+      "arguments": " {\"code\": \"print(2801823908 * 4733616459)\"}"
+    },
+    "model_final_answer": 13262759766128501769,
+    "full_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful math assistant. You have access to a Python execution tool to help you compute answers. You may call the tool at most once per question. After receiving the tool's output, report your final answer directly \u2014 do not call the tool again."
+      },
+      {
+        "role": "user",
+        "content": "What is 2801823908 \u00d7 4733616459?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "refusal": null,
+        "reasoning": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "019c5248026b1612b337891f793d5a2a",
+            "function": {
+              "name": "run_python",
+              "arguments": " {\"code\": \"print(2801823908 * 4733616459)\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "019c5248026b1612b337891f793d5a2a",
+        "content": "13262759766128501769"
+      },
+      {
+        "role": "assistant",
+        "content": "The product of 2801823908 \u00d7 4733616459 is **13262759766128501769**.",
+        "refusal": null,
+        "reasoning": null
+      }
+    ],
+    "reasoning_content": "",
+    "token_usage": {
+      "prompt_tokens": 560,
+      "completion_tokens": 94,
+      "total_tokens": 654
+    },
+    "anomaly": null
+  }
+]

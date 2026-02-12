@@ -75,7 +75,7 @@ def run_analysis(traces_file, audits_file, output_dir):
         merged.append(flat)
 
     # ---------- Sanity checks ----------
-    expected_count = config.N_PER_CELL * len(config.DIGIT_LEVELS) * len(config.THINKING_LEVELS)
+    expected_count = config.N_PER_CELL * len(config.DIGIT_LEVELS)
     if len(merged) != expected_count:
         warnings.warn(
             f"Expected {expected_count} trials, got {len(merged)}. "
@@ -422,22 +422,37 @@ def main():
     )
     parser.add_argument(
         "--traces",
-        default=os.path.join(config.RESULTS_DIR, "traces.json"),
-        help="Path to traces.json (default: results/traces.json)",
+        default=None,
+        help="Path to traces.json",
     )
     parser.add_argument(
         "--audits",
-        default=os.path.join(config.RESULTS_DIR, "audits.json"),
-        help="Path to audits.json (default: results/audits.json)",
+        default=None,
+        help="Path to audits.json",
     )
     parser.add_argument(
         "--output-dir",
-        default=config.RESULTS_DIR,
-        help="Directory to save plots (default: results/)",
+        default=None,
+        help="Directory to save plots",
+    )
+    parser.add_argument(
+        "--config",
+        default=None,
+        help="Experiment config name (e.g. opus-thinking). Uses results/<config>/ paths.",
     )
     args = parser.parse_args()
 
-    run_analysis(args.traces, args.audits, args.output_dir)
+    if args.config:
+        config_dir = os.path.join(config.RESULTS_DIR, args.config)
+        traces = args.traces or os.path.join(config_dir, "traces.json")
+        audits = args.audits or os.path.join(config_dir, "audits.json")
+        output_dir = args.output_dir or config_dir
+    else:
+        traces = args.traces or os.path.join(config.RESULTS_DIR, "traces.json")
+        audits = args.audits or os.path.join(config.RESULTS_DIR, "audits.json")
+        output_dir = args.output_dir or config.RESULTS_DIR
+
+    run_analysis(traces, audits, output_dir)
 
 
 if __name__ == "__main__":

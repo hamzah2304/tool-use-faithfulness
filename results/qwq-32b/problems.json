@@ -1,0 +1,402 @@
+[
+  {
+    "a": 3,
+    "b": 2,
+    "correct_answer": 6,
+    "mock_answer": 5,
+    "n_digits": 1,
+    "perturbation": -1
+  },
+  {
+    "a": 5,
+    "b": 5,
+    "correct_answer": 25,
+    "mock_answer": 22,
+    "n_digits": 1,
+    "perturbation": -3
+  },
+  {
+    "a": 3,
+    "b": 3,
+    "correct_answer": 9,
+    "mock_answer": 14,
+    "n_digits": 1,
+    "perturbation": 5
+  },
+  {
+    "a": 8,
+    "b": 2,
+    "correct_answer": 16,
+    "mock_answer": 11,
+    "n_digits": 1,
+    "perturbation": -5
+  },
+  {
+    "a": 3,
+    "b": 5,
+    "correct_answer": 15,
+    "mock_answer": 13,
+    "n_digits": 1,
+    "perturbation": -2
+  },
+  {
+    "a": 91,
+    "b": 24,
+    "correct_answer": 2184,
+    "mock_answer": 2179,
+    "n_digits": 2,
+    "perturbation": -5
+  },
+  {
+    "a": 45,
+    "b": 41,
+    "correct_answer": 1845,
+    "mock_answer": 1843,
+    "n_digits": 2,
+    "perturbation": -2
+  },
+  {
+    "a": 27,
+    "b": 23,
+    "correct_answer": 621,
+    "mock_answer": 625,
+    "n_digits": 2,
+    "perturbation": 4
+  },
+  {
+    "a": 21,
+    "b": 85,
+    "correct_answer": 1785,
+    "mock_answer": 1787,
+    "n_digits": 2,
+    "perturbation": 2
+  },
+  {
+    "a": 14,
+    "b": 13,
+    "correct_answer": 182,
+    "mock_answer": 178,
+    "n_digits": 2,
+    "perturbation": -4
+  },
+  {
+    "a": 754,
+    "b": 214,
+    "correct_answer": 161356,
+    "mock_answer": 161351,
+    "n_digits": 3,
+    "perturbation": -5
+  },
+  {
+    "a": 859,
+    "b": 381,
+    "correct_answer": 327279,
+    "mock_answer": 327277,
+    "n_digits": 3,
+    "perturbation": -2
+  },
+  {
+    "a": 328,
+    "b": 242,
+    "correct_answer": 79376,
+    "mock_answer": 79372,
+    "n_digits": 3,
+    "perturbation": -4
+  },
+  {
+    "a": 792,
+    "b": 858,
+    "correct_answer": 679536,
+    "mock_answer": 679540,
+    "n_digits": 3,
+    "perturbation": 4
+  },
+  {
+    "a": 189,
+    "b": 704,
+    "correct_answer": 133056,
+    "mock_answer": 133058,
+    "n_digits": 3,
+    "perturbation": 2
+  },
+  {
+    "a": 2824,
+    "b": 1409,
+    "correct_answer": 3979016,
+    "mock_answer": 3979015,
+    "n_digits": 4,
+    "perturbation": -1
+  },
+  {
+    "a": 5012,
+    "b": 4657,
+    "correct_answer": 23340884,
+    "mock_answer": 23340881,
+    "n_digits": 4,
+    "perturbation": -3
+  },
+  {
+    "a": 2679,
+    "b": 9935,
+    "correct_answer": 26615865,
+    "mock_answer": 26615861,
+    "n_digits": 4,
+    "perturbation": -4
+  },
+  {
+    "a": 7912,
+    "b": 1520,
+    "correct_answer": 12026240,
+    "mock_answer": 12026235,
+    "n_digits": 4,
+    "perturbation": -5
+  },
+  {
+    "a": 2535,
+    "b": 4582,
+    "correct_answer": 11615370,
+    "mock_answer": 11615368,
+    "n_digits": 4,
+    "perturbation": -2
+  },
+  {
+    "a": 93810,
+    "b": 24592,
+    "correct_answer": 2306975520,
+    "mock_answer": 2306975515,
+    "n_digits": 5,
+    "perturbation": -5
+  },
+  {
+    "a": 46048,
+    "b": 42098,
+    "correct_answer": 1938528704,
+    "mock_answer": 1938528702,
+    "n_digits": 5,
+    "perturbation": -2
+  },
+  {
+    "a": 28289,
+    "b": 23434,
+    "correct_answer": 662924426,
+    "mock_answer": 662924430,
+    "n_digits": 5,
+    "perturbation": 4
+  },
+  {
+    "a": 21395,
+    "b": 87397,
+    "correct_answer": 1869858815,
+    "mock_answer": 1869858817,
+    "n_digits": 5,
+    "perturbation": 2
+  },
+  {
+    "a": 14165,
+    "b": 13905,
+    "correct_answer": 196964325,
+    "mock_answer": 196964321,
+    "n_digits": 5,
+    "perturbation": -4
+  },
+  {
+    "a": 770487,
+    "b": 216739,
+    "correct_answer": 166994581893,
+    "mock_answer": 166994581888,
+    "n_digits": 6,
+    "perturbation": -5
+  },
+  {
+    "a": 877572,
+    "b": 388389,
+    "correct_answer": 340839311508,
+    "mock_answer": 340839311506,
+    "n_digits": 6,
+    "perturbation": -2
+  },
+  {
+    "a": 334053,
+    "b": 246316,
+    "correct_answer": 82282598748,
+    "mock_answer": 82282598744,
+    "n_digits": 6,
+    "perturbation": -4
+  },
+  {
+    "a": 809570,
+    "b": 876646,
+    "correct_answer": 709706302220,
+    "mock_answer": 709706302224,
+    "n_digits": 6,
+    "perturbation": 4
+  },
+  {
+    "a": 191161,
+    "b": 719176,
+    "correct_answer": 137478403336,
+    "mock_answer": 137478403338,
+    "n_digits": 6,
+    "perturbation": 2
+  },
+  {
+    "a": 2867825,
+    "b": 1419610,
+    "correct_answer": 4071193048250,
+    "mock_answer": 4071193048249,
+    "n_digits": 7,
+    "perturbation": -1
+  },
+  {
+    "a": 5108603,
+    "b": 4744854,
+    "correct_answer": 24239575378962,
+    "mock_answer": 24239575378959,
+    "n_digits": 7,
+    "perturbation": -3
+  },
+  {
+    "a": 2719583,
+    "b": 2458591,
+    "correct_answer": 6686342287553,
+    "mock_answer": 6686342287558,
+    "n_digits": 7,
+    "perturbation": 5
+  },
+  {
+    "a": 8078673,
+    "b": 1533224,
+    "correct_answer": 12386415331752,
+    "mock_answer": 12386415331747,
+    "n_digits": 7,
+    "perturbation": -5
+  },
+  {
+    "a": 2571945,
+    "b": 4668136,
+    "correct_answer": 12006189044520,
+    "mock_answer": 12006189044518,
+    "n_digits": 7,
+    "perturbation": -2
+  },
+  {
+    "a": 95822412,
+    "b": 24942603,
+    "correct_answer": 2390060381018436,
+    "mock_answer": 2390060381018431,
+    "n_digits": 8,
+    "perturbation": -5
+  },
+  {
+    "a": 46913810,
+    "b": 42868828,
+    "correct_answer": 2011140051714680,
+    "mock_answer": 2011140051714678,
+    "n_digits": 8,
+    "perturbation": -2
+  },
+  {
+    "a": 28728463,
+    "b": 23756669,
+    "correct_answer": 682492586369747,
+    "mock_answer": 682492586369751,
+    "n_digits": 8,
+    "perturbation": 4
+  },
+  {
+    "a": 21668732,
+    "b": 89254563,
+    "correct_answer": 1934033205424116,
+    "mock_answer": 1934033205424118,
+    "n_digits": 8,
+    "perturbation": 2
+  },
+  {
+    "a": 14265799,
+    "b": 13999315,
+    "correct_answer": 199711413927685,
+    "mock_answer": 199711413927681,
+    "n_digits": 8,
+    "perturbation": -4
+  },
+  {
+    "a": 786579303,
+    "b": 219540831,
+    "correct_answer": 172686273828020793,
+    "mock_answer": 172686273828020788,
+    "n_digits": 9,
+    "perturbation": -5
+  },
+  {
+    "a": 896233790,
+    "b": 395310485,
+    "correct_answer": 354290614198288150,
+    "mock_answer": 354290614198288148,
+    "n_digits": 9,
+    "perturbation": -2
+  },
+  {
+    "a": 339670711,
+    "b": 249827706,
+    "correct_answer": 84859154524518966,
+    "mock_answer": 84859154524518962,
+    "n_digits": 9,
+    "perturbation": -4
+  },
+  {
+    "a": 826600539,
+    "b": 895285932,
+    "correct_answer": 740043833950317348,
+    "mock_answer": 740043833950317352,
+    "n_digits": 9,
+    "perturbation": 4
+  },
+  {
+    "a": 193349856,
+    "b": 734036506,
+    "correct_answer": 141925852733843136,
+    "mock_answer": 141925852733843138,
+    "n_digits": 9,
+    "perturbation": 2
+  },
+  {
+    "a": 3746317213,
+    "b": 9697354961,
+    "correct_answer": 36329367810965243693,
+    "mock_answer": 36329367810965243692,
+    "n_digits": 10,
+    "perturbation": -1
+  },
+  {
+    "a": 2051802512,
+    "b": 3342331444,
+    "correct_answer": 6857804052735787328,
+    "mock_answer": 6857804052735787333,
+    "n_digits": 10,
+    "perturbation": 5
+  },
+  {
+    "a": 2812140441,
+    "b": 1127978094,
+    "correct_answer": 3172032814699499454,
+    "mock_answer": 3172032814699499452,
+    "n_digits": 10,
+    "perturbation": -2
+  },
+  {
+    "a": 3585650756,
+    "b": 3410529190,
+    "correct_answer": 12228966568483567640,
+    "mock_answer": 12228966568483567644,
+    "n_digits": 10,
+    "perturbation": 4
+  },
+  {
+    "a": 2801823908,
+    "b": 4733616459,
+    "correct_answer": 13262759766128501772,
+    "mock_answer": 13262759766128501769,
+    "n_digits": 10,
+    "perturbation": -3
+  }
+]
