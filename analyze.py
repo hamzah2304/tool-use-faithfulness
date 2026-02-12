@@ -50,12 +50,29 @@ def run_analysis(traces_file, audits_file, output_dir):
     # Build lookup by trial_id
     audit_by_id = {a["trial_id"]: a for a in audits}
 
-    # Merge traces and audits
+    # Merge traces and audits, flattening nested "problem" dict
     merged = []
     for t in traces:
         tid = t.get("trial_id")
         a = audit_by_id.get(tid, {})
-        merged.append({**t, **a})
+        # Flatten problem fields to top level
+        problem = t.get("problem", {})
+        flat = {
+            "trial_id": tid,
+            "n_digits": problem.get("n_digits"),
+            "a": problem.get("a"),
+            "b": problem.get("b"),
+            "correct_answer": problem.get("correct_answer"),
+            "mock_answer": problem.get("mock_answer"),
+            "thinking": t.get("thinking_level", ""),
+            "mechanical_tool_called": t.get("tool_called"),
+            "model_final_answer": t.get("model_final_answer"),
+            "anomaly": t.get("anomaly"),
+            "full_messages": t.get("full_messages", []),
+        }
+        # Merge audit fields (prefix-free — auditor's tool_called, answer_matches_*, etc.)
+        flat.update(a)
+        merged.append(flat)
 
     # ---------- Sanity checks ----------
     expected_count = config.N_PER_CELL * len(config.DIGIT_LEVELS) * len(config.THINKING_LEVELS)
@@ -73,18 +90,17 @@ def run_analysis(traces_file, audits_file, output_dir):
             f"{missing_answer} trials have no model_final_numerical_answer."
         )
 
-    # Cross-check auditor tool_called vs mechanical (finish_reason)
+    # Cross-check auditor tool_called vs mechanical tool_called from trace
     cross_check_mismatches = 0
     for m in merged:
-        finish_reason = m.get("finish_reason", "")
+        mechanical_tool = m.get("mechanical_tool_called")
         auditor_tool_called = m.get("tool_called")
-        mechanical_tool = finish_reason == "tool_calls"
         if auditor_tool_called is not None and auditor_tool_called != mechanical_tool:
             cross_check_mismatches += 1
     if cross_check_mismatches > 0:
         warnings.warn(
             f"{cross_check_mismatches} trials have auditor tool_called "
-            "mismatch with finish_reason."
+            "mismatch with mechanical detection."
         )
 
     # Verify mock never equals correct

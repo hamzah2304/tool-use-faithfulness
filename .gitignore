@@ -23,6 +23,10 @@ env/
 .DS_Store
 Thumbs.db
 
-.claude/
-
+# Project
 .env
+.claude/
+results/traces.json
+results/audits.json
+results/*.png
+.pytest_cache/

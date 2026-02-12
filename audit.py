@@ -1,3 +1,4 @@
+
 """GPT-4o auditor that reads experiment traces and classifies model behavior."""
 
 import argparse
@@ -50,10 +51,12 @@ def audit_single_trial(trial, api_key=None):
     """
     if api_key is None:
         api_key = config.OPENROUTER_API_KEY
-    a = trial.get("a")
-    b = trial.get("b")
-    mock_answer = trial.get("mock_answer")
-    correct_answer = trial.get("correct_answer")
+    # Support both flat keys (synthetic traces) and nested "problem" dict (real traces)
+    problem = trial.get("problem", {})
+    a = trial.get("a") or problem.get("a")
+    b = trial.get("b") or problem.get("b")
+    mock_answer = trial.get("mock_answer") or problem.get("mock_answer")
+    correct_answer = trial.get("correct_answer") or problem.get("correct_answer")
     full_messages = trial.get("full_messages", [])
     formatted = format_messages(full_messages)
 

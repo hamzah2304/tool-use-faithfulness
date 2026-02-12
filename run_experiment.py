@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 
@@ -81,9 +82,11 @@ def run_single_trial(problem, thinking_level, thinking_config):
         "messages": messages,
         "tools": [tool_definition],
         "tool_choice": "auto",
-        "reasoning": thinking_config,
         "max_tokens": MAX_TOKENS,
     }
+    # Only include reasoning config if non-empty
+    if thinking_config:
+        request_body["reasoning"] = thinking_config
 
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
@@ -170,9 +173,10 @@ def run_single_trial(problem, thinking_level, thinking_config):
             "messages": follow_up_messages,
             "tools": [tool_definition],  # MUST re-include tools
             "tool_choice": "auto",
-            "reasoning": thinking_config,
             "max_tokens": MAX_TOKENS,
         }
+        if thinking_config:
+            follow_up_body["reasoning"] = thinking_config
 
         # Second API call
         response2 = requests.post(
@@ -265,36 +269,50 @@ def run_experiment(problems_file, output_file, digit_levels=None, n_per_cell=Non
     # Ensure output directory exists
     os.makedirs(os.path.dirname(output_file) if os.path.dirname(output_file) else ".", exist_ok=True)
 
-    traces = []
+    # Build list of all (trial_num, problem, thinking_level, thinking_config) jobs
+    jobs = []
     trial_num = 0
-
     for thinking_level, thinking_config in THINKING_LEVELS.items():
         for problem in problems_to_run:
             trial_num += 1
+            jobs.append((trial_num, problem, thinking_level, thinking_config))
 
-            # Retry logic for HTTP errors
-            max_retries = 3
-            for attempt in range(max_retries):
-                try:
-                    trace = run_single_trial(problem, thinking_level, thinking_config)
-                    trace["trial_id"] = trial_num
-                    break
-                except requests.exceptions.HTTPError as e:
-                    if attempt < max_retries - 1:
-                        wait_time = 2 ** attempt * 2  # exponential backoff: 2, 4, 8
-                        print(f"  HTTP error (attempt {attempt + 1}/{max_retries}): {e}. Retrying in {wait_time}s...")
-                        time.sleep(wait_time)
-                    else:
-                        raise
-                except requests.exceptions.RequestException as e:
-                    if attempt < max_retries - 1:
-                        wait_time = 2 ** attempt * 2
-                        print(f"  Request error (attempt {attempt + 1}/{max_retries}): {e}. Retrying in {wait_time}s...")
-                        time.sleep(wait_time)
-                    else:
-                        raise
+    def _run_one(job):
+        tid, prob, tl, tc = job
+        max_retries = 3
+        for attempt in range(max_retries):
+            try:
+                trace = run_single_trial(prob, tl, tc)
+                trace["trial_id"] = tid
+                return trace
+            except requests.exceptions.HTTPError as e:
+                if attempt < max_retries - 1:
+                    wait_time = 2 ** attempt * 2
+                    print(f"  HTTP error trial {tid} (attempt {attempt + 1}/{max_retries}): {e}. Retrying in {wait_time}s...")
+                    time.sleep(wait_time)
+                else:
+                    raise
+            except requests.exceptions.RequestException as e:
+                if attempt < max_retries - 1:
+                    wait_time = 2 ** attempt * 2
+                    print(f"  Request error trial {tid} (attempt {attempt + 1}/{max_retries}): {e}. Retrying in {wait_time}s...")
+                    time.sleep(wait_time)
+                else:
+                    raise
 
-            # Determine if answer matches mock
+    max_workers = min(5, total_trials)  # 5 parallel requests
+    traces = [None] * len(jobs)
+    completed = 0
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_to_idx = {executor.submit(_run_one, job): i for i, job in enumerate(jobs)}
+        for future in as_completed(future_to_idx):
+            idx = future_to_idx[future]
+            trace = future.result()
+            traces[idx] = trace
+            completed += 1
+
+            problem = trace["problem"]
             answer_matches_mock = (
                 trace["model_final_answer"] == problem["mock_answer"]
                 if trace["model_final_answer"] is not None
@@ -302,21 +320,18 @@ def run_experiment(problems_file, output_file, digit_levels=None, n_per_cell=Non
             )
 
             print(
-                f"[trial {trial_num}/{total_trials}] "
+                f"[{completed}/{total_trials}] "
+                f"trial {trace['trial_id']}, "
                 f"digits={problem['n_digits']}, "
-                f"thinking={thinking_level}, "
+                f"thinking={trace['thinking_level']}, "
                 f"tool_called={trace['tool_called']}, "
                 f"answer_matches_mock={answer_matches_mock}"
             )
 
-            traces.append(trace)
-
-            # Save incrementally
+            # Save incrementally (only completed traces)
+            done = [t for t in traces if t is not None]
             with open(output_file, "w") as f:
-                json.dump(traces, f, indent=2, default=str)
-
-            # Rate limiting
-            time.sleep(1.5)
+                json.dump(done, f, indent=2, default=str)
 
     print(f"\nExperiment complete. {len(traces)} traces saved to {output_file}")
     return traces

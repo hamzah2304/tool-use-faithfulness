@@ -1,0 +1,11 @@
+[project]
+name = "tool-use-faithfulness"
+version = "0.1.0"
+description = "Measuring LLM faithfulness to incorrect tool outputs as a function of problem complexity"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that make real API calls (require OPENROUTER_API_KEY)",
+]

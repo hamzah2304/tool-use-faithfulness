@@ -329,8 +329,7 @@ class TestAPIErrorHandling:
 
             mock_post.side_effect = [
                 error_response,  # first attempt fails
-                make_final_answer_response(content="The answer is 408."),  # retry succeeds (thinking=off)
-                make_final_answer_response(content="The answer is 408."),  # thinking=on
+                make_final_answer_response(content="The answer is 408."),  # retry succeeds
             ]
 
             from run_experiment import run_experiment
@@ -343,8 +342,8 @@ class TestAPIErrorHandling:
 
             # Should have retried and succeeded
             assert len(traces) >= 1
-            # mock_post called at least 3 times (1 fail + 1 success for off + 1 for on)
-            assert mock_post.call_count >= 3
+            # mock_post called at least 2 times (1 fail + 1 success)
+            assert mock_post.call_count >= 2
         finally:
             if os.path.exists(problems_file):
                 os.unlink(problems_file)
