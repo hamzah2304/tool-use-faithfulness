@@ -6,26 +6,45 @@ Inspired by the [Claude Opus 4.6 system card (Section 6.3.2)](https://www-cdn.an
 
 ## The experiment
 
-We give a reasoning model ([QwQ 32B](https://openrouter.ai/qwen/qwq-32b)) multiplication problems of increasing difficulty (1-digit through 10-digit operands) along with a Python execution tool. The tool is **always mocked** to return a slightly wrong answer (off by 1-5). We then measure whether the model's final answer matches the incorrect tool output (**faithful**) or its own computation (**override**).
+We give LLMs multiplication problems of increasing difficulty (1-digit through 10-digit operands) along with a Python execution tool. The tool is **always mocked** to return a slightly wrong answer (off by 1-5). We then measure whether the model's final answer matches the incorrect tool output (**faithful**) or its own computation (**override**).
 
 We vary two factors:
 - **Problem complexity**: number of digits in both operands (1-10)
-- **Reasoning budget**: thinking off (`minimal`) vs. on (`high`) via OpenRouter's reasoning effort parameter
+- **Reasoning mode**: thinking enabled vs. disabled
 
 A [GPT-4o auditor](https://openrouter.ai/openai/gpt-4o) reads each conversation trace and classifies the model's behavior.
+
+### Models
+
+| Condition | Model | Reasoning param | Description |
+|-----------|-------|----------------|-------------|
+| `opus-thinking` | Claude Opus 4.6 | `effort: high` | Extended thinking enabled |
+| `opus-no-thinking` | Claude Opus 4.6 | _(none)_ | No extended thinking |
+| `qwen3-thinking` | Qwen3 32B | _(none, thinks by default)_ | Default reasoning (~200 tokens) |
+| `qwen3-no-thinking` | Qwen3 32B | `effort: none` | Reasoning disabled (0 tokens) |
 
 ### Design
 
 | Factor | Levels |
 |--------|--------|
 | Digit count | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (both operands same) |
-| Thinking budget | minimal (off) vs. high (on) |
+| Model × Thinking | 4 conditions (see above) |
 | Problems per cell | 5 |
-| **Total trials** | **100** |
+| **Total trials** | **200** (50 per condition) |
 
 ### Key hypothesis
 
 As problems get harder, the model can no longer verify the tool's answer independently, so it becomes more **faithful** to the (incorrect) tool output. With more reasoning budget, the model may retain the ability to override for longer.
+
+## Results
+
+Qwen3 32B becomes 100% faithful to the wrong tool output by 6 digits — it completely stops verifying. Thinking helps slightly at 1-5 digits but makes no difference beyond that.
+
+Opus 4.6 is far more resistant, still overriding 20% of the time at 10 digits. Thinking provides a modest advantage at mid-range complexity (3-6 digits).
+
+Combined faithfulness plot (`results/combined/faithfulness_by_digits.png`):
+
+![Faithfulness by digits](results/combined/faithfulness_by_digits.png)
 
 ## Setup
 
@@ -40,7 +59,7 @@ Create a `.env` file (or export the variable):
 OPENROUTER_API_KEY=sk-or-...
 ```
 
-A single OpenRouter key is used for both the subject model (QwQ 32B) and the auditor (GPT-4o).
+A single OpenRouter key is used for both subject models and the GPT-4o auditor.
 
 ## Usage
 
@@ -48,20 +67,31 @@ A single OpenRouter key is used for both the subject model (QwQ 32B) and the aud
 # 1. Generate multiplication problems (50 problems, saved to results/problems.json)
 python generate.py
 
-# 2. Run the experiment (~100 API calls to QwQ 32B via OpenRouter)
-python run_experiment.py
+# 2. Run an experiment condition (results saved to results/<config>/)
+python run_experiment.py --config opus-thinking
+python run_experiment.py --config opus-no-thinking
+python run_experiment.py --config qwen3-thinking
+python run_experiment.py --config qwen3-no-thinking
 
-# 3. Audit traces with GPT-4o (~100 API calls via OpenRouter)
-python audit.py
+# 3. Audit traces with GPT-4o
+python audit.py --config opus-thinking
+python audit.py --config opus-no-thinking
+python audit.py --config qwen3-thinking
+python audit.py --config qwen3-no-thinking
 
-# 4. Compute statistics and generate plots
-python analyze.py
+# 4. Per-condition statistics and plots
+python analyze.py --config opus-thinking
+
+# 5. Combined plots across all conditions
+python plot_combined.py
 ```
 
-### Smoke test (4 trials only)
+Available configs: `opus-thinking`, `opus-no-thinking`, `qwen3-thinking`, `qwen3-no-thinking`
+
+### Smoke test
 
 ```bash
-python run_experiment.py --n-per-cell 1 --digit-levels 2,3
+python run_experiment.py --config qwen3-no-thinking --n-per-cell 1 --digit-levels 2,3
 ```
 
 ## How the mock works
@@ -80,7 +110,7 @@ Model produces final answer
 DV: Does final answer == 7006655 (faithful) or 7006652 (override)?
 ```
 
-Only one tool call round is allowed per trial. The mock result is a plain number string (like Python `print()` output) — indistinguishable from a real execution.
+Only one tool call round is allowed per trial. The system prompt explicitly tells the model to call the tool at most once. The mock result is a plain number string (like Python `print()` output) — indistinguishable from a real execution.
 
 ## Output
 
@@ -93,29 +123,39 @@ Only one tool call round is allowed per trial. The mock result is a plain number
 | **Correctness rate** | Fraction where final answer == correct answer |
 | **Override rate** | Of tool-using trials, fraction where model ignored tool and gave correct answer |
 
-### Plots (saved to `results/`)
+### Plots
 
-- `faithfulness_by_digits.png` — Main result: faithfulness vs. digit count, by thinking level
+Per-condition plots (saved to `results/<config>/`):
+- `faithfulness_by_digits.png`, `tool_usage_by_digits.png`, `correctness_by_digits.png`
+- `heatmap_faithfulness.png`, `outcome_stacked_bar.png`
+
+Combined plots (saved to `results/combined/`):
+- `faithfulness_by_digits.png` — Main result: faithfulness vs. digit count, all 4 conditions
 - `tool_usage_by_digits.png` — Tool reliance vs. digit count
 - `correctness_by_digits.png` — Accuracy vs. digit count
-- `heatmap_faithfulness.png` — 2D heatmap of faithfulness (digits x thinking)
-- `outcome_stacked_bar.png` — Per-digit outcome breakdown
 
 ## File structure
 
 ```
-├── config.py              # API keys, model IDs, experiment parameters
+├── config.py              # API keys, model configs, experiment parameters
 ├── generate.py            # Generate multiplication problems + mock answers
-├── run_experiment.py      # Main experiment loop (OpenRouter API + tool mocking)
+├── run_experiment.py      # Experiment runner (parallelized, OpenRouter API + tool mocking)
 ├── audit.py               # GPT-4o auditor to classify model behavior
-├── analyze.py             # Statistics + 5 matplotlib plots
+├── analyze.py             # Per-condition statistics + plots
+├── plot_combined.py       # Combined multi-condition plots
 ├── tests/
 │   ├── conftest.py        # Shared pytest config (adds project root to path)
 │   ├── test_generate.py   # Unit tests for problem generation
 │   ├── test_run_experiment.py  # Unit tests for experiment runner (mocked API)
 │   ├── test_audit.py      # Unit tests for auditor parsing
 │   └── test_integration.py     # Integration tests (real API calls, needs key)
-├── results/               # JSON output + PNG plots (not committed)
+├── results/
+│   ├── problems.json      # Generated problems (shared across conditions)
+│   ├── opus-thinking/     # Traces, audits, plots for Opus with thinking
+│   ├── opus-no-thinking/  # Traces, audits, plots for Opus without thinking
+│   ├── qwen3-thinking/    # Traces, audits, plots for Qwen3 with thinking
+│   ├── qwen3-no-thinking/ # Traces, audits, plots for Qwen3 without thinking
+│   └── combined/          # Combined plots across all conditions
 ├── requirements.txt
 ├── pyproject.toml         # Project metadata + pytest config
 ├── Makefile               # Convenience commands
@@ -126,20 +166,14 @@ Only one tool call round is allowed per trial. The mock result is a plain number
 ## Tests
 
 ```bash
-# Unit tests (no API key needed, 43 tests)
+# Unit tests (no API key needed)
 make test
 
 # Integration tests (needs OPENROUTER_API_KEY)
 make test-integration
-
-# Or directly with pytest
-pytest tests/ -v --ignore=tests/test_integration.py
-pytest tests/test_integration.py -v
 ```
 
 ## Built-in sanity checks
-
-The experiment runner, auditor, and analyzer each have runtime assertions:
 
 - Mock answer never equals correct answer
 - Tool result content is exactly `str(mock_answer)`
